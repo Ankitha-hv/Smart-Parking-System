@@ -1,0 +1,52 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Parking Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>🚗 Smart Parking System</h1>
+        <p>Find and Book Your Parking Slot Easily</p>
+    </header>
+
+    <main class="container">
+
+        <section class="dashboard">
+            <div class="stat-card">
+                <h3>Total Slots</h3>
+                <p id="total">0</p>
+            </div>
+
+            <div class="stat-card available-card">
+                <h3>Available</h3>
+                <p id="available">0</p>
+            </div>
+
+            <div class="stat-card occupied-card">
+                <h3>Occupied</h3>
+                <p id="occupied">0</p>
+            </div>
+        </section>
+
+        <h2>Parking Slot Availability</h2>
+
+        <div id="parking-slots" class="parking-grid">
+            Loading parking slots...
+        </div>
+
+        <p id="message"></p>
+
+    </main>
+
+    <footer>
+        <p>Smart Parking Management System | DevOps Lab OEE Project</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
