@@ -1,52 +1,198 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Smart Parking Management System</title>
+
+    <title>Smart Parking Management</title>
+
     <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
+
 <body>
 
-    <header>
-        <h1>🚗 Smart Parking System</h1>
-        <p>Find and Book Your Parking Slot Easily</p>
-    </header>
+<header class="topbar">
+    <div class="logo">P</div>
 
-    <main class="container">
+    <div>
+        <h1>Smart Parking System</h1>
+        <p>Find, Book and Manage Your Parking Space</p>
+    </div>
 
-        <section class="dashboard">
-            <div class="stat-card">
-                <h3>Total Slots</h3>
-                <p id="total">0</p>
-            </div>
+    <div class="rate">
+        ₹20 <span>/ hour</span>
+    </div>
+</header>
 
-            <div class="stat-card available-card">
-                <h3>Available</h3>
-                <p id="available">0</p>
-            </div>
+<main class="container">
 
-            <div class="stat-card occupied-card">
-                <h3>Occupied</h3>
-                <p id="occupied">0</p>
-            </div>
-        </section>
-
-        <h2>Parking Slot Availability</h2>
-
-        <div id="parking-slots" class="parking-grid">
-            Loading parking slots...
+    <section class="welcome">
+        <div>
+            <p class="eyebrow">PARKING OVERVIEW</p>
+            <h2>Dashboard</h2>
+            <p>Manage your parking slots easily.</p>
         </div>
 
-        <p id="message"></p>
+        <button id="refreshBtn" class="secondary-btn">
+            ↻ Refresh
+        </button>
+    </section>
 
-    </main>
+    <!-- Dashboard Statistics -->
+
+    <section class="stats">
+
+        <div class="stat-card">
+            <span>Total Slots</span>
+            <h2 id="totalSlots">8</h2>
+            <small>Across 2 floors</small>
+        </div>
+
+        <div class="stat-card">
+            <span>Available</span>
+            <h2 id="availableSlots" class="green">6</h2>
+            <small>Ready to book</small>
+        </div>
+
+        <div class="stat-card">
+            <span>Occupied</span>
+            <h2 id="occupiedSlots" class="red">2</h2>
+            <small>Currently in use</small>
+        </div>
+
+        <div class="stat-card">
+            <span>Parking Areas</span>
+            <h2>2</h2>
+            <small>Ground + First Floor</small>
+        </div>
+
+    </section>
+
+    <!-- Parking Areas -->
+
+    <section class="card">
+
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">SELECT YOUR SPACE</p>
+                <h2>Parking Areas</h2>
+            </div>
+
+            <div class="legend">
+                <span>🟢 Available</span>
+                <span>🔴 Occupied</span>
+            </div>
+        </div>
+
+        <div class="floor">
+
+            <div class="floor-heading">
+                <div>
+                    <h3>Ground Floor</h3>
+                    <p>Zone A · Slots A1-A4</p>
+                </div>
+                <span class="floor-icon">G</span>
+            </div>
+
+            <div id="groundSlots" class="slots"></div>
+
+        </div>
+
+        <div class="floor">
+
+            <div class="floor-heading">
+                <div>
+                    <h3>First Floor</h3>
+                    <p>Zone B · Slots B1-B4</p>
+                </div>
+                <span class="floor-icon">1</span>
+            </div>
+
+            <div id="firstSlots" class="slots"></div>
+
+        </div>
+
+    </section>
+
+    <!-- Booking and History -->
+
+    <section class="bottom-grid">
+
+        <section class="card">
+
+            <p class="eyebrow">RESERVATION</p>
+            <h2>Book Parking Slot</h2>
+
+            <p class="description">
+                Select an available slot to calculate your parking fee.
+            </p>
+
+            <div id="selectedSlot" class="selected">
+                No slot selected
+            </div>
+
+            <label for="duration">Parking Duration</label>
+
+            <select id="duration">
+                <option value="1">1 Hour</option>
+                <option value="2" selected>2 Hours</option>
+                <option value="3">3 Hours</option>
+                <option value="4">4 Hours</option>
+                <option value="5">5 Hours</option>
+                <option value="6">6 Hours</option>
+                <option value="8">8 Hours</option>
+                <option value="12">12 Hours</option>
+                <option value="24">24 Hours</option>
+            </select>
+
+            <div class="price-row">
+                <span>Price per hour</span>
+                <strong>₹20</strong>
+            </div>
+
+            <div class="price-row">
+                <span>Duration</span>
+                <strong id="durationText">2 Hours</strong>
+            </div>
+
+            <div class="total-row">
+                <span>Total Amount</span>
+                <strong id="estimatedTotal">₹40</strong>
+            </div>
+
+            <button id="bookBtn" class="primary-btn" disabled>
+                Confirm Booking & Demo Payment
+            </button>
+
+            <p class="note">
+                Demo payment only. No real money is charged.
+            </p>
+
+            <p id="message" class="message"></p>
+
+        </section>
+
+        <!-- Booking History -->
+
+        <section class="card">
+
+            <p class="eyebrow">RECENT ACTIVITY</p>
+            <h2>Booking History</h2>
+
+            <div id="bookingHistory">
+                <p class="description">No bookings yet.</p>
+            </div>
+
+        </section>
+
+    </section>
 
     <footer>
-        <p>Smart Parking Management System | DevOps Lab OEE Project</p>
+        Smart Parking System | ₹20 per hour
     </footer>
 
-    <script src="script.js"></script>
+</main>
+
 </body>
 </html>
